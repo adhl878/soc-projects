@@ -4,10 +4,15 @@ Entry-level SOC analyst based in Dubai, UAE, looking for a SOC Analyst L0/L1 rol
 
 This repository is my hands-on lab work. Everything here is basic-level practice in lab or sample-data environments — I would rather show real triage work honestly than claim experience I do not have yet.
 
+## ⭐ Flagship project — start here
+
+**[SIEM Investigation: Password Spray to Account Compromise](flagship-siem-investigation/)** — one authentication attack worked end to end in Microsoft Sentinel (KQL) and Splunk (SPL): 206 failed logons, 6 accounts sprayed, 1 service account compromised, persistence via a new local account. Includes timeline, MITRE ATT&CK mapping, detection logic, triage runbook, and an L1→L2 escalation ticket. Lab/sample data, documented like a real SOC investigation.
+
 ## Projects
 
 | Project | What it shows | Tools (basic) |
 | --- | --- | --- |
+| [Flagship — SIEM Investigation](flagship-siem-investigation/) | Password spray → compromise → persistence, full investigation | Sentinel/KQL + Splunk/SPL |
 | [Project 1 — SOC Lab](project1-soc-lab/) | SIEM lab setup and alert investigation | Splunk, SPL |
 | [Project 2 — Phishing](project2-phishing/) | Phishing email analysis | Header/URL analysis, IOC extraction |
 | [Project 3 — Detection Rules](project3-detection-rules/) | Detection rules for common attacks | Splunk SPL |
@@ -28,6 +33,6 @@ Alert triage · Phishing and malware analysis · IOC extraction · Splunk / SPL 
 
 ## Contact
 
-Dubai, UAE · Immediately available, happy to work shifts
+Dubai, UAE · Immediately available, open to shift work
 Email: adilrabeeh9@gmail.com · Phone: +971 55 799 0601
 LinkedIn: https://www.linkedin.com/in/adil-rabeeh-a5096b259

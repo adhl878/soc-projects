@@ -1,0 +1,38 @@
+# Flagship SIEM investigation — Splunk SPL equivalents (basic, home lab)
+# Same questions as queries.kql. Lab: Ubuntu SSH server -> Universal
+# Forwarder -> Splunk Enterprise. Attack self-generated in the lab.
+
+# Q1: Failed logins by user — who is being targeted?
+index=main sourcetype=linux_secure "Failed password"
+| stats count AS FailedLogons BY user
+| sort - FailedLogons
+
+# Q2: Success after failures — did the attack get in? (deciding check)
+# Lab finding: 30+ failures in ~15s, NO success followed -> attempt only.
+index=main sourcetype=linux_secure ("Failed password" OR "Accepted password")
+| stats count(eval(searchmatch("Failed password"))) AS FailedLogons,
+        count(eval(searchmatch("Accepted password"))) AS SuccessfulLogons
+        BY user, src_ip
+| where FailedLogons >= 5
+| sort - FailedLogons
+
+# Q3: Brute-force / spray burst — threshold rule (Project 3, Rule 1)
+# 5+ failures, same source + user, 5-minute window.
+# Why 5: a human mistypes once or twice; 5+ in 5 minutes looks automated.
+index=main sourcetype=linux_secure "Failed password"
+| bin _time span=5m
+| stats count AS FailedLogons BY _time, src_ip, user
+| where FailedLogons > 5
+| sort - FailedLogons
+
+# Q4: Many accounts from one source — spray view (group by source, not user)
+index=main sourcetype=linux_secure "Failed password"
+| bin _time span=10m
+| stats count AS FailedLogons, dc(user) AS AccountsTargeted BY _time, src_ip
+| where AccountsTargeted >= 3
+| sort - FailedLogons
+
+# Q5: Timeline for one source/user (evidence for the ticket)
+index=main sourcetype=linux_secure ("Failed password" OR "Accepted password")
+| table _time, src_ip, user, _raw
+| sort _time
